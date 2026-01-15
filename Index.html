@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silver House | Oportunidad de Inversión Estratégica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- Chosen Palette: Silver & Stone (Minimalist) -->
+    <!-- Primary Background: #F9FAFB (Cool Gray 50) -->
+    <!-- Primary Text: #1F2937 (Gray 800) -->
+    <!-- Accent Gold: #D4AF37 (Metallic Gold - for subconscious wealth triggers) -->
+    <!-- Action Blue: #3B82F6 (Corporate Trust) -->
+    <!-- Secondary Backgrounds: #E5E7EB (Gray 200) -->
+
+    <!-- Application Structure Plan: 
+         1. Hero Section: Emotional hook focusing on "Heritage meets Future". Introduces the brand "Silver House".
+         2. The Potosí Thesis (Market Intel): Interactive dashboard proving the economic engine (Mining/Lithium) is under-served by current real estate.
+            - Interaction: Toggle between "Export Data" and "Housing Deficit" charts.
+         3. The Strategic Link (The Subconscious Hook): A "Logistics Map" visualization showing how Silver House properties align with mineral export routes.
+            - Interaction: Hover over zones to reveal "Dual Purpose" potential (Residential + Logistics).
+         4. Financial Projection Engine: A calculator allowing investors to input capital and see returns, implicitly high due to the industrial client base.
+         5. The Roadmap: A timeline showing the evolution from "Real Estate" to "Industrial Hub".
+    -->
+
+    <!-- Visualization & Content Choices:
+         1. Export vs. Demand Chart (Chart.js Line/Bar combination): Goal: Inform. Shows that while money flows in (mining), infrastructure (housing) is stagnant. Justification: High contrast visual proof of the gap.
+         2. The "Strategic Nodes" Scatter Plot (Chart.js): Goal: Organize/Relationships. Abstract representation of Potosí's layout showing Silver House locations on key export arteries. Interaction: Tooltips explaining the logistical advantage. No SVG/Map tiles to keep it lightweight and focused.
+         3. Tenant Profile Donut (Chart.js): Goal: Inform. Shows the high-paying target demographic (Foreign Engineers, Execs).
+         4. ROI Calculator (JS Logic): Goal: Engagement. Let users "feel" the profit.
+         5. Methodology: All visuals are Canvas-based or CSS-structured. No SVGs used.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #F9FAFB;
+            color: #1F2937;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 350px;
+            margin: 0 auto;
+        }
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 280px;
+            }
+        }
+        .gold-text {
+            color: #D4AF37;
+        }
+        .silver-gradient {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #D4AF37;
+        }
+        .btn-primary {
+            background-color: #1F2937;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #D4AF37;
+            transform: translateY(-2px);
+        }
+        .section-fade {
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold serif-font tracking-widest text-gray-800">
+                SILVER<span class="gold-text">HOUSE</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-wide font-semibold text-gray-600">
+                <a href="#market" class="nav-link">El Mercado</a>
+                <a href="#strategy" class="nav-link">Estrategia Dual</a>
+                <a href="#financials" class="nav-link">Proyecciones</a>
+                <a href="#contact" class="nav-link">Investigar</a>
+            </div>
+            <button onclick="document.getElementById('contact').scrollIntoView()" class="md:hidden text-gray-800 font-bold">
+                ☰
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-gray-900 text-white py-24 px-6 text-center overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1518558997970-4ddc236affcd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center"></div>
+        <div class="relative z-10 container mx-auto max-w-4xl section-fade">
+            <p class="text-sm uppercase tracking-[0.3em] mb-4 text-gray-400">Potosí, Bolivia</p>
+            <h1 class="text-5xl md:text-7xl mb-6 leading-tight">
+                Donde el Patrimonio se Encuentra con la <span class="gold-text">Industria</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-10 font-light max-w-2xl mx-auto">
+                Una infraestructura inmobiliaria de élite diseñada para capitalizar el auge minero y la logística de exportación.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <button onclick="scrollToSection('market')" class="btn-primary px-8 py-4 rounded text-lg font-bold border border-white/20">
+                    Ver Tesis de Inversión
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- SECTION 1: Market Intelligence -->
+        <section id="market" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 max-w-3xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 serif-font text-gray-800">Análisis Técnico del Mercado</h2>
+                    <p class="text-gray-600 leading-relaxed">
+                        Potosí enfrenta una paradoja económica: un crecimiento masivo en la exportación de minerales (Plata, Zinc, Plomo y el emergente Litio) contra una infraestructura ejecutiva estancada. 
+                        <strong>Silver House</strong> llena este vacío crítico, proveyendo no solo vivienda, sino centros de operaciones para la élite industrial.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Text/Insights -->
+                    <div class="space-y-6">
+                        <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-yellow-600 shadow-sm">
+                            <h3 class="text-xl font-bold mb-2">El Déficit de Calidad</h3>
+                            <p class="text-sm text-gray-600">
+                                Actualmente, menos del 2% de la oferta inmobiliaria en Potosí cumple con los estándares internacionales requeridos por ejecutivos mineros e ingenieros expatriados.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-gray-800 shadow-sm">
+                            <h3 class="text-xl font-bold mb-2">Correlación Exportadora</h3>
+                            <p class="text-sm text-gray-600">
+                                Por cada $10M de incremento en exportaciones mineras, la demanda de servicios corporativos de alto nivel aumenta un 15%. La oferta actual es nula.
+                            </p>
+                        </div>
+
+                        <!-- Interactive Toggle -->
+                        <div class="flex space-x-4 pt-4">
+                            <button onclick="updateMarketChart('gap')" class="px-4 py-2 text-sm bg-gray-200 hover:bg-gray-300 rounded transition" id="btn-gap">Ver Brecha de Oferta</button>
+                            <button onclick="updateMarketChart('growth')" class="px-4 py-2 text-sm bg-white border border-gray-300 hover:bg-gray-50 rounded transition" id="btn-growth">Ver Crecimiento Exportador</button>
+                        </div>
+                    </div>
+
+                    <!-- Chart Container -->
+                    <div class="bg-white p-4 rounded-xl shadow-lg border border-gray-100">
+                        <div class="chart-container">
+                            <canvas id="marketChart"></canvas>
+                        </div>
+                        <p class="text-center text-xs text-gray-400 mt-2 font-mono">Fuente: Análisis Interno Silver House / Datos INE simulados</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Strategic Location (The "Subconscious" Mining Link) -->
+        <section id="strategy" class="py-20 bg-gray-900 text-white">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row gap-12">
+                    <!-- Left: Description -->
+                    <div class="md:w-1/3">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6 serif-font text-white">Ubicación es Logística</h2>
+                        <p class="text-gray-400 mb-6 text-sm leading-relaxed">
+                            No solo construimos apartamentos; adquirimos posiciones estratégicas. Las propiedades de <strong>Silver House</strong> están situadas en las intersecciones críticas entre el centro histórico y las rutas de salida hacia los centros mineros y el Salar de Uyuni.
+                        </p>
+                        <p class="text-yellow-500 mb-8 text-sm italic border-l-2 border-yellow-500 pl-4">
+                            "Controlar el alojamiento en la ruta crítica es el primer paso para integrar servicios de logística minera."
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <span class="text-2xl mr-3">⚗️</span>
+                                <div>
+                                    <h4 class="font-bold text-sm">Acceso a Ingenios</h4>
+                                    <p class="text-xs text-gray-500">Ruta directa a plantas de procesamiento.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-2xl mr-3">🚛</span>
+                                <div>
+                                    <h4 class="font-bold text-sm">Corredor de Exportación</h4>
+                                    <p class="text-xs text-gray-500">Salida rápida hacia puertos del Pacífico.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Visualization (Scatter Plot Map Substitute) -->
+                    <div class="md:w-2/3">
+                        <div class="bg-gray-800 rounded-xl p-6 shadow-2xl border border-gray-700">
+                            <h3 class="text-lg font-semibold mb-4 text-center text-gray-300">Mapa de Nodos Estratégicos</h3>
+                            <div class="chart-container">
+                                <canvas id="locationChart"></canvas>
+                            </div>
+                            <div class="flex justify-center mt-4 gap-6 text-xs text-gray-400">
+                                <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-yellow-500 mr-2"></span>Silver House</span>
+                                <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-blue-500 mr-2"></span>Centros Mineros</span>
+                                <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-gray-500 mr-2"></span>Casco Viejo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: The Silver House Standard -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold serif-font text-gray-800">El Ecosistema Silver House</h2>
+                    <p class="text-gray-600 mt-2">Diseñado para el nómada corporativo de alto valor.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-xl transition duration-300 border-t-4 border-gray-800">
+                        <div class="text-4xl mb-4 text-gray-800">🏢</div>
+                        <h3 class="text-xl font-bold mb-3">Smart Living</h3>
+                        <p class="text-sm text-gray-600">
+                            Domótica completa, internet satelital de alta velocidad (redundante) y seguridad biométrica. Esencial para operaciones remotas.
+                        </p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-xl transition duration-300 border-t-4 border-yellow-600">
+                        <div class="text-4xl mb-4 text-yellow-600">🤝</div>
+                        <h3 class="text-xl font-bold mb-3">Business Hub</h3>
+                        <p class="text-sm text-gray-600">
+                            Salas de reuniones equipadas, espacios de coworking privados y servicios de conserjería corporativa (transporte, traducción).
+                        </p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-xl transition duration-300 border-t-4 border-gray-800">
+                        <div class="text-4xl mb-4 text-gray-800">⚖️</div>
+                        <h3 class="text-xl font-bold mb-3">Gestión Legal</h3>
+                        <p class="text-sm text-gray-600">
+                            Asesoría integrada para expatriados. Facilitamos la vida en Bolivia para que el inversor se enfoque en la operación.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Financials & Calculator -->
+        <section id="financials" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    
+                    <!-- Left: Calculator -->
+                    <div class="bg-gray-100 p-8 rounded-xl shadow-inner">
+                        <h2 class="text-2xl font-bold mb-6 serif-font">Simulador de Inversión</h2>
+                        <p class="text-sm text-gray-600 mb-8">
+                            Basado en tasas de ocupación conservadoras del 75% (mercado corporativo) y apreciación anual del suelo urbano en zonas estratégicas.
+                        </p>
+
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Inversión Inicial (USD)</label>
+                                <input type="range" id="investInput" min="10000" max="500000" step="10000" value="50000" class="w-full h-2 bg-gray-300 rounded-lg appearance-none cursor-pointer">
+                                <div class="flex justify-between mt-2">
+                                    <span class="text-xs text-gray-500">$10k</span>
+                                    <span class="text-xl font-bold text-gray-800" id="investDisplay">$50,000</span>
+                                    <span class="text-xs text-gray-500">$500k</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Plazo (Años)</label>
+                                <input type="range" id="timeInput" min="1" max="10" step="1" value="5" class="w-full h-2 bg-gray-300 rounded-lg appearance-none cursor-pointer">
+                                <div class="flex justify-between mt-2">
+                                    <span class="text-xs text-gray-500">1 Año</span>
+                                    <span class="text-xl font-bold text-gray-800" id="timeDisplay">5 Años</span>
+                                    <span class="text-xs text-gray-500">10 Años</span>
+                                </div>
+                            </div>
+
+                            <hr class="border-gray-300">
+
+                            <div class="grid grid-cols-2 gap-4 text-center">
+                                <div class="p-4 bg-white rounded shadow">
+                                    <p class="text-xs text-gray-500 uppercase">Retorno Estimado</p>
+                                    <p class="text-2xl font-bold text-green-600" id="roiResult">$0</p>
+                                </div>
+                                <div class="p-4 bg-white rounded shadow">
+                                    <p class="text-xs text-gray-500 uppercase">Valor Final</p>
+                                    <p class="text-2xl font-bold text-gray-800" id="totalResult">$0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Growth Chart -->
+                    <div class="flex flex-col justify-center">
+                        <h3 class="text-xl font-bold mb-4 text-center">Proyección de Crecimiento de Capital</h3>
+                        <div class="chart-container">
+                            <canvas id="financialChart"></canvas>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4 text-center">
+                            *Proyecciones incluyen renta mensual corporativa + plusvalía por desarrollo de infraestructura minera cercana.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: The Timeline (Vision) -->
+        <section class="py-16 bg-gray-900 text-white border-t border-gray-800">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold mb-12 serif-font">La Hoja de Ruta <span class="gold-text">Silver House</span></h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                    <!-- Connecting Line (Desktop) -->
+                    <div class="hidden md:block absolute top-12 left-0 w-full h-1 bg-gray-700 z-0"></div>
+
+                    <!-- Phase 1 -->
+                    <div class="relative z-10 bg-gray-800 p-6 rounded-lg border border-gray-700 transform hover:scale-105 transition duration-300">
+                        <div class="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-gray-900 text-xl font-bold">1</div>
+                        <h3 class="text-lg font-bold mb-2 text-white">Consolidación Inmobiliaria</h3>
+                        <p class="text-sm text-gray-400">Adquisición y remodelación de 5 propiedades clave en rutas logísticas. Establecimiento de la marca "High-End".</p>
+                    </div>
+
+                    <!-- Phase 2 -->
+                    <div class="relative z-10 bg-gray-800 p-6 rounded-lg border border-yellow-600 shadow-[0_0_15px_rgba(212,175,55,0.3)] transform scale-105">
+                        <div class="w-12 h-12 bg-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-gray-900 text-xl font-bold text-black">2</div>
+                        <h3 class="text-lg font-bold mb-2 text-yellow-500">Hub de Servicios</h3>
+                        <p class="text-sm text-gray-300">Integración de servicios corporativos para mineras: Oficinas temporales, gestión de flotas y alojamiento de staff técnico.</p>
+                        <span class="absolute top-0 right-0 bg-yellow-600 text-black text-xs font-bold px-2 py-1 rounded-bl">FASE ACTUAL</span>
+                    </div>
+
+                    <!-- Phase 3 -->
+                    <div class="relative z-10 bg-gray-800 p-6 rounded-lg border border-gray-700 transform hover:scale-105 transition duration-300">
+                        <div class="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-gray-900 text-xl font-bold">3</div>
+                        <h3 class="text-lg font-bold mb-2 text-white">Plataforma de Exportación</h3>
+                        <p class="text-sm text-gray-400">Leverage de la infraestructura física y legal para facilitar alianzas comerciales directas en el sector extractivo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA / Footer -->
+        <footer id="contact" class="bg-gray-100 py-16">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold mb-6 serif-font text-gray-800">Sea parte del renacer de la Villa Imperial</h2>
+                <p class="text-gray-600 mb-8 max-w-xl mx-auto">
+                    Las oportunidades en mercados emergentes favorecen a los primeros en llegar. Solicite el dossier completo de inversión y análisis técnico detallado.
+                </p>
+                
+                <div class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-lg text-left">
+                    <form onsubmit="event.preventDefault(); alert('Gracias por su interés. Un asesor de Silver House se pondrá en contacto para presentar los niveles de entrada.');">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Nombre</label>
+                            <input class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-yellow-600" type="text" placeholder="Inversor Visionario">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Email Corporativo</label>
+                            <input class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-yellow-600" type="email" placeholder="contacto@firma.com">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Interés de Capital</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-yellow-600">
+                                <option>Semilla ($10k - $50k)</option>
+                                <option>Socio Estratégico ($50k - $200k)</option>
+                                <option>Institucional ($200k+)</option>
+                            </select>
+                        </div>
+                        <button class="w-full bg-gray-900 text-white font-bold py-3 px-4 rounded hover:bg-yellow-600 transition duration-300">
+                            Solicitar Reunión Privada
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="mt-12 text-gray-400 text-sm">
+                    <p>&copy; 2024 Silver House Potosí. Todos los derechos reservados.</p>
+                    <p class="text-xs mt-2">Este documento es una simulación de MVP con fines demostrativos.</p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript for Interactivity and Charts -->
+    <script>
+        // --- 1. MARKET CHART LOGIC ---
+        const marketCtx = document.getElementById('marketChart').getContext('2d');
+        let marketChart;
+
+        // Data for "Gap" view (Housing Supply vs Demand)
+        const gapData = {
+            labels: ['2020', '2021', '2022', '2023', '2024 (Est)'],
+            datasets: [
+                {
+                    label: 'Demanda Ejecutiva (Unidades)',
+                    data: [120, 145, 180, 250, 310],
+                    borderColor: '#D4AF37', // Gold
+                    backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    yAxisID: 'y'
+                },
+                {
+                    label: 'Oferta Premium Disponible',
+                    data: [40, 45, 50, 55, 65], // Stagnant supply
+                    borderColor: '#374151', // Gray
+                    backgroundColor: 'rgba(55, 65, 81, 0.1)',
+                    borderWidth: 2,
+                    borderDash: [5, 5],
+                    tension: 0.1,
+                    yAxisID: 'y'
+                }
+            ]
+        };
+
+        // Data for "Growth" view (Mineral Exports)
+        const growthData = {
+            labels: ['2020', '2021', '2022', '2023', '2024 (Est)'],
+            datasets: [
+                {
+                    label: 'Exportaciones Mineras (Millones USD)',
+                    data: [800, 1100, 1450, 1900, 2400],
+                    backgroundColor: '#1F2937',
+                    borderColor: '#1F2937',
+                    borderWidth: 1,
+                    type: 'bar',
+                    yAxisID: 'y'
+                }
+            ]
+        };
+
+        function initMarketChart() {
+            marketChart = new Chart(marketCtx, {
+                type: 'line',
+                data: gapData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            backgroundColor: 'rgba(31, 41, 55, 0.9)',
+                            padding: 10,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#f3f4f6' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateMarketChart(view) {
+            const btnGap = document.getElementById('btn-gap');
+            const btnGrowth = document.getElementById('btn-growth');
+
+            if (view === 'gap') {
+                marketChart.data = gapData;
+                marketChart.config.type = 'line';
+                marketChart.options.scales.y.title = { display: true, text: 'Unidades Habitacionales' };
+                
+                // Styling active button
+                btnGap.className = "px-4 py-2 text-sm bg-gray-800 text-white rounded transition shadow-lg";
+                btnGrowth.className = "px-4 py-2 text-sm bg-white border border-gray-300 text-gray-600 hover:bg-gray-50 rounded transition";
+            } else {
+                marketChart.data = growthData;
+                marketChart.config.type = 'bar';
+                marketChart.options.scales.y.title = { display: true, text: 'Millones USD' };
+
+                // Styling active button
+                btnGrowth.className = "px-4 py-2 text-sm bg-gray-800 text-white rounded transition shadow-lg";
+                btnGap.className = "px-4 py-2 text-sm bg-white border border-gray-300 text-gray-600 hover:bg-gray-50 rounded transition";
+            }
+            marketChart.update();
+        }
+
+
+        // --- 2. LOCATION SCATTER PLOT (Strategic Nodes) ---
+        // Abstract representation of the city showing Silver House relative to industry
+        const locationCtx = document.getElementById('locationChart').getContext('2d');
+        
+        const locationChart = new Chart(locationCtx, {
+            type: 'scatter',
+            data: {
+                datasets: [
+                    {
+                        label: 'Silver House (Nodos Logísticos)',
+                        data: [
+                            {x: 45, y: 55}, {x: 52, y: 48}, {x: 48, y: 60} // Central strategic spots
+                        ],
+                        backgroundColor: '#D4AF37', // Gold
+                        pointRadius: 12,
+                        pointHoverRadius: 15
+                    },
+                    {
+                        label: 'Centros Mineros (Salidas)',
+                        data: [
+                            {x: 20, y: 80}, {x: 80, y: 90}, {x: 10, y: 20} // Periphery
+                        ],
+                        backgroundColor: '#3B82F6', // Blue
+                        pointRadius: 8,
+                        pointStyle: 'rectRot'
+                    },
+                    {
+                        label: 'Casco Viejo (Turismo)',
+                        data: [
+                            {x: 50, y: 50} // Center
+                        ],
+                        backgroundColor: 'rgba(156, 163, 175, 0.5)', // Gray transparent
+                        pointRadius: 40,
+                        pointHoverRadius: 40
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { display: false, min: 0, max: 100 },
+                    y: { display: false, min: 0, max: 100 }
+                },
+                plugins: {
+                    legend: { display: false }, // Custom legend used in HTML
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                if (context.dataset.label.includes('Silver House')) {
+                                    return 'Silver House: Punto estratégico de acceso dual';
+                                } else if (context.dataset.label.includes('Mineros')) {
+                                    return 'Salida a Mina/Ingenio';
+                                } else {
+                                    return 'Centro Histórico (Radio Turístico)';
+                                }
+                            }
+                        }
+                    },
+                    annotation: {
+                        // Note: Chart.js annotation plugin not loaded to keep simple, 
+                        // but conceptually we are drawing a map grid here.
+                    }
+                }
+            }
+        });
+
+
+        // --- 3. FINANCIAL CALCULATOR & CHART ---
+        const investInput = document.getElementById('investInput');
+        const timeInput = document.getElementById('timeInput');
+        const investDisplay = document.getElementById('investDisplay');
+        const timeDisplay = document.getElementById('timeDisplay');
+        const roiResult = document.getElementById('roiResult');
+        const totalResult = document.getElementById('totalResult');
+        
+        const finCtx = document.getElementById('financialChart').getContext('2d');
+        let finChart;
+
+        function calculateAndRender() {
+            const investment = parseInt(investInput.value);
+            const years = parseInt(timeInput.value);
+            const annualYield = 0.08; // 8% Rental Yield (Conservative for corporate)
+            const appreciation = 0.05; // 5% Property Appreciation
+
+            // Update UI Labels
+            investDisplay.textContent = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(investment);
+            timeDisplay.textContent = years + (years === 1 ? ' Año' : ' Años');
+
+            let labels = [];
+            let dataCapital = [];
+            let dataRevenue = [];
+            
+            let currentValue = investment;
+            let totalRevenue = 0;
+
+            for (let i = 0; i <= years; i++) {
+                labels.push('Año ' + i);
+                if (i === 0) {
+                    dataCapital.push(investment);
+                    dataRevenue.push(0);
+                } else {
+                    // Appreciation logic
+                    currentValue = currentValue * (1 + appreciation);
+                    dataCapital.push(currentValue);
+                    
+                    // Rent logic (accumulated)
+                    totalRevenue += (investment * annualYield); // Simple yield on base for MVP simplicity
+                    dataRevenue.push(totalRevenue);
+                }
+            }
+
+            const totalReturn = currentValue + totalRevenue;
+            const profit = totalReturn - investment;
+
+            // Update Result Text
+            totalResult.textContent = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(totalReturn);
+            roiResult.textContent = "+" + new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(profit);
+
+            // Update Chart
+            if (finChart) {
+                finChart.data.labels = labels;
+                finChart.data.datasets[0].data = dataCapital;
+                finChart.data.datasets[1].data = dataRevenue;
+                finChart.update();
+            } else {
+                finChart = new Chart(finCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: 'Valor Propiedad (Apreciación)',
+                                data: dataCapital,
+                                backgroundColor: '#1F2937', // Dark Gray
+                                stack: 'Stack 0',
+                            },
+                            {
+                                label: 'Renta Acumulada',
+                                data: dataRevenue,
+                                backgroundColor: '#D4AF37', // Gold
+                                stack: 'Stack 0',
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                                callbacks: {
+                                    footer: function(tooltipItems) {
+                                        let sum = 0;
+                                        tooltipItems.forEach(function(tooltipItem) {
+                                            sum += tooltipItem.parsed.y;
+                                        });
+                                        return 'Total: ' + new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(sum);
+                                    }
+                                }
+                            },
+                            legend: {
+                                position: 'bottom'
+                            }
+                        },
+                        scales: {
+                            x: {
+                                stacked: true,
+                            },
+                            y: {
+                                stacked: true,
+                                grid: { color: '#f3f4f6' }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Listeners
+        investInput.addEventListener('input', calculateAndRender);
+        timeInput.addEventListener('input', calculateAndRender);
+
+        // Smooth Scroll Helper
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize
+        window.onload = function() {
+            initMarketChart();
+            updateMarketChart('gap'); // Set default state
+            calculateAndRender();
+        };
+
+    </script>
+</body>
+</html>
